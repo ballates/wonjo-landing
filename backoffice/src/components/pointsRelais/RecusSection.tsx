@@ -1,3 +1,4 @@
+import { sansAccents } from '../../lib/accents';
 import { useEffect, useMemo, useState } from 'react';
 import { InfoBulle } from '../InfoBulle';
 import { supabase } from '../../lib/supabase';
@@ -92,7 +93,7 @@ function RecuModal({ id, onClose, onChange }: { id: string; onClose: () => void;
     });
     if (!motif) return;
     const { error: e } = await supabase.rpc('admin_pr_annuler_recu', { p_recu_id: recu.id, p_motif: motif });
-    if (e) { setError(e.message.includes('non utilise') ? 'Ce reçu a déjà servi à un encaissement : il ne peut plus être annulé.' : e.message); return; }
+    if (e) { setError(sansAccents(e.message).includes('non utilise') ? 'Ce reçu a déjà servi à un encaissement : il ne peut plus être annulé.' : e.message); return; }
     onChange();
     charger();
   }

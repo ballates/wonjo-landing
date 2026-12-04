@@ -1,3 +1,4 @@
+import { sansAccents } from '../../lib/accents';
 import { useEffect, useState } from 'react';
 import { supabase } from '../../lib/supabase';
 import { Modal } from '../Modal';
@@ -39,6 +40,7 @@ function operateurDe(code: string | null, autre: string | null): string {
 }
 
 function messageErreur(brut: string): string {
+  brut = sansAccents(brut);
   if (brut.includes('different du montant')) return 'Le montant doit être exactement celui indiqué.';
   if (brut.includes('Contestation')) return 'Une contestation est en cours : ce paiement est gelé.';
   if (brut.includes('deja paye')) return 'Ce voyageur est déjà payé.';

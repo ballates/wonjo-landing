@@ -1,3 +1,4 @@
+import { accentuer } from '../lib/accents';
 import { useEffect, useState } from 'react';
 import { supabase } from '../lib/supabase';
 import { Person } from '../components/Avatar';
@@ -59,7 +60,7 @@ export function JournalPage({ integre = false }: { integre?: boolean }) {
           : <span>{LABELS_CIBLE[e.cible_type ?? ''] ?? e.cible_type}{e.cible_nom ? ` : ${e.cible_nom}` : ''}</span>
       ),
     },
-    { key: 'motif', label: 'Motif / détail', value: (e) => libelleMotif(e.action, e.motif), render: (e) => libelleMotif(e.action, e.motif) ?? '-' },
+    { key: 'motif', label: 'Motif / détail', value: (e) => accentuer(libelleMotif(e.action, e.motif)), render: (e) => accentuer(libelleMotif(e.action, e.motif)) || '-' },
   ];
 
   return (

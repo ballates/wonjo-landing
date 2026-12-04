@@ -1,3 +1,4 @@
+import { sansAccents } from '../../lib/accents';
 import { ChampMontant } from '../ChampMontant';
 import { useEffect, useMemo, useState } from 'react';
 import { supabase } from '../../lib/supabase';
@@ -165,6 +166,7 @@ export function AEncaisserSection({ points }: { points: PointRelais[] }) {
 
 // Messages du serveur traduits en consignes pour le point focal.
 function messageErreur(brut: string): string {
+  brut = sansAccents(brut);
   if (brut.includes('caisse_reference_unique')) return 'Cette référence a déjà été utilisée pour un autre paiement : vérifiez le SMS de l\'opérateur.';
   if (brut.includes('Plafond journalier')) return 'Votre plafond du jour est atteint : demandez à la finance ou à un administrateur de valider ce paiement.';
   if (brut.includes('Plafond d\'especes')) return 'Le plafond d\'espèces du point est atteint : faites d\'abord un versement au siège.';

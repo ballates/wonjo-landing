@@ -1,3 +1,4 @@
+import { sansAccents } from '../../lib/accents';
 import { ChampMontant } from '../ChampMontant';
 import { useEffect, useMemo, useState } from 'react';
 import { supabase } from '../../lib/supabase';
@@ -372,7 +373,7 @@ function RapprocherModal({ point, solde, devise, onClose, onFait }: {
     const { data, error: e } = await supabase.rpc('admin_pr_rapprocher', { p_point_id: point.id, p_moyen: solde.moyen, p_solde_constate: n, p_note: note.trim() });
     setBusy(false);
     if (e) {
-      if (e.message.includes('Ecart constate')) { setEcartSignale(true); return; }
+      if (sansAccents(e.message).includes('Ecart constate')) { setEcartSignale(true); return; }
       setError(e.message);
       return;
     }

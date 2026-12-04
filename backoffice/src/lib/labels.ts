@@ -1,3 +1,4 @@
+import { sansAccents } from './accents';
 export const LABELS_STATUT_KYC: Record<string, string> = {
   pending: 'En attente',
   approved: 'Approuvé',
@@ -144,7 +145,8 @@ const MESSAGES_SERVEUR: [RegExp, string][] = [
 ];
 
 export function messageServeur(brut: string): string {
-  for (const [motif, texte] of MESSAGES_SERVEUR) if (motif.test(brut)) return texte;
+  const nu = sansAccents(brut);
+  for (const [motif, texte] of MESSAGES_SERVEUR) if (motif.test(nu)) return texte;
   return brut;
 }
 

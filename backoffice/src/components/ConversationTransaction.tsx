@@ -1,3 +1,4 @@
+import { accentuer } from '../lib/accents';
 import { useState } from 'react';
 import { supabase } from '../lib/supabase';
 import { dateHeure } from '../lib/labels';
@@ -60,7 +61,7 @@ export function ConversationTransaction({ demandeId }: { demandeId: string }) {
               {msg.image_url
                 ? <a href={msg.image_url} target="_blank" rel="noopener noreferrer"><img src={msg.image_url} alt="Image envoyée" /></a>
                 : msg.contenu.startsWith('__IMG__:') ? <span className="hint">(image indisponible)</span>
-                : <span className="conversation-admin-texte">{msg.contenu}</span>}
+                : <span className="conversation-admin-texte">{msg.is_system ? accentuer(msg.contenu) : msg.contenu}</span>}
             </li>
           ))}
         </ul>

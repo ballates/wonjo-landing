@@ -1,4 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
+import { accentuer } from './accents';
 
 const url = import.meta.env.VITE_SUPABASE_URL as string;
 const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string;
@@ -26,4 +27,25 @@ try {
   }
 } catch { /* stockage indisponible */ }
 
-export const supabase = createClient(url, anonKey, { auth: { storage: stockageSession } });
+// Les refus du serveur (fonctions SQL et Edge Functions) sont écrits sans accents : on les remet ici, une seule fois pour tout le
+// back-office, avant qu'un écran affiche error.message (lib/accents.ts). Les réponses réussies passent telles quelles.
+const CHAMPS_TEXTE = ['message', 'error', 'details', 'hint'] as const;
+async function fetchAccentue(entree: RequestInfo | URL, init?: RequestInit): Promise<Response> {
+  const res = await fetch(entree, init);
+  if (res.ok || !(res.headers.get('content-type') ?? '').includes('application/json')) return res;
+  try {
+    const corps = await res.clone().json() as Record<string, unknown>;
+    if (!corps || typeof corps !== 'object') return res;
+    let change = false;
+    for (const champ of CHAMPS_TEXTE) {
+      const v = corps[champ];
+      if (typeof v === 'string') { const a = accentuer(v); if (a !== v) { corps[champ] = a; change = true; } }
+    }
+    if (!change) return res;
+    return new Response(JSON.stringify(corps), { status: res.status, statusText: res.statusText, headers: res.headers });
+  } catch {
+    return res;
+  }
+}
+
+export const supabase = createClient(url, anonKey, { auth: { storage: stockageSession }, global: { fetch: fetchAccentue } });

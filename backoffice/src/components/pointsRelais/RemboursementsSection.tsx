@@ -1,3 +1,4 @@
+import { sansAccents } from '../../lib/accents';
 import { useMemo, useState } from 'react';
 import { supabase } from '../../lib/supabase';
 import { Modal } from '../Modal';
@@ -143,6 +144,7 @@ export function RemboursementsSection({ points }: { points: PointRelais[] }) {
 }
 
 function messageErreur(brut: string): string {
+  brut = sansAccents(brut);
   if (brut.includes('caisse_reference_remboursement_unique')) return 'Cette référence a déjà servi pour un autre remboursement : vérifiez le SMS de l\'opérateur.';
   if (brut.includes('Solde mobile money insuffisant')) return 'Le compte mobile money du point n\'a pas assez d\'argent pour ce paiement : la finance doit d\'abord l\'approvisionner (onglet Caisse).';
   if (brut.includes('Especes insuffisantes')) return 'La caisse du point n\'a pas assez d\'espèces : remboursez par mobile money ou attendez un approvisionnement.';

@@ -1,3 +1,4 @@
+import { sansAccents } from '../../lib/accents';
 import { useEffect, useRef, useState } from 'react';
 import { supabase } from '../../lib/supabase';
 import { Modal } from '../Modal';
@@ -92,7 +93,7 @@ export function ChatGuichetModal({ demandeId, reference, voyageurNom, ouvert, de
     setError(null);
     const { error: e } = await supabase.rpc('admin_pr_envoyer_message', { p_demande_id: demandeId, p_contenu: t });
     setBusy(false);
-    if (e) { setError(e.message.includes('Trop de messages') ? 'Trop de messages envoyés à la suite : patientez un instant.' : e.message); return; }
+    if (e) { setError(sansAccents(e.message).includes('Trop de messages') ? 'Trop de messages envoyés à la suite : patientez un instant.' : e.message); return; }
     setTexte('');
     charger();
   }
