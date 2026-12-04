@@ -92,12 +92,12 @@
   <section class="legal-hero">
     <span class="eyebrow">Informations légales</span>
     <h1>Politique de confidentialité</h1>
-    <p class="meta">Wonjo v1.0.0 · Mis à jour le 19 novembre 2026</p>
+    <p class="meta">Wonjo v1.1.0 · Mis à jour le 4 décembre 2026</p>
   </section>
   <main class="legal">
     <div class="legal-card">
 <h1>Politique de Confidentialité Wonjo</h1>
-<h3>Wonjo v1.0.0 - 19 novembre 2026</h3>
+<h3>Wonjo v1.1.0 - 4 décembre 2026</h3>
 <hr>
 <h2>Article 1 - Responsable du traitement</h2>
 <p>La présente Politique de Confidentialité est établie par la société Wonjo (ci-après « Wonjo »), responsable du traitement de vos données personnelles au sens du Règlement Général sur la Protection des Données (RGPD, Règlement UE 2016/679).</p>
@@ -235,6 +235,12 @@
 <p>Données de navigation et techniques</p>
 <ul>
 <li>Les données de connexion et d&#x27;utilisation sont conservées pendant une durée maximale de 13 mois conformément aux recommandations de la CNIL.</li>
+<li>Les rapports de plantage de l&#x27;application (modèle et système du téléphone, version de l&#x27;application, écran concerné, identifiant interne du compte, sans nom ni adresse e-mail) sont conservés au plus 90 jours.</li>
+</ul>
+<p>Copies de sauvegarde</p>
+<ul>
+<li>Pour pouvoir restaurer le service en cas d&#x27;incident, Wonjo réalise une copie de sa base de données et des photos une fois par semaine. Ces copies sont chiffrées avant d&#x27;être stockées et sont conservées 7 jours, puis supprimées automatiquement.</li>
+<li>Une donnée supprimée de la plateforme peut donc subsister dans une copie de sauvegarde chiffrée pendant au plus 7 jours, sans être utilisée.</li>
 </ul>
 <p>Données inactives</p>
 <ul>
@@ -268,6 +274,47 @@
 <li>Localisation : Union Européenne / États-Unis (clauses contractuelles types).</li>
 <li>Garanties : conforme au RGPD, traite uniquement votre adresse e-mail et le contenu strictement nécessaire à l&#x27;envoi du message.</li>
 </ul>
+<p>Twilio (envoi des SMS de vérification)</p>
+<ul>
+<li>Rôle : envoi du code de vérification de votre numéro de téléphone.</li>
+<li>Localisation : États-Unis.</li>
+<li>Garanties : traite uniquement votre numéro de téléphone et le code envoyé ; transferts encadrés par des garanties appropriées.</li>
+</ul>
+<p>Expo (notifications et mises à jour de l&#x27;application)</p>
+<ul>
+<li>Rôle : acheminement des notifications sur votre téléphone et distribution des mises à jour de l&#x27;application.</li>
+<li>Localisation : États-Unis.</li>
+<li>Garanties : traite l&#x27;identifiant de notification de votre téléphone et le texte des notifications envoyées ; transferts encadrés par des garanties appropriées.</li>
+</ul>
+<p>Sentry (suivi des plantages de l&#x27;application)</p>
+<ul>
+<li>Rôle : réception des rapports de plantage, pour corriger les erreurs de l&#x27;application.</li>
+<li>Localisation : Union Européenne (Allemagne).</li>
+<li>Garanties : un rapport contient le modèle et le système du téléphone, la version de l&#x27;application, l&#x27;écran concerné et l&#x27;identifiant interne du compte, jamais le nom, l&#x27;adresse e-mail ni le contenu des messages.</li>
+</ul>
+<p>GitHub (stockage des copies de sauvegarde)</p>
+<ul>
+<li>Rôle : stockage des copies de sauvegarde de la base de données et des photos, conservées 7 jours.</li>
+<li>Localisation : États-Unis.</li>
+<li>Garanties : les copies sont chiffrées avant leur envoi ; GitHub ne dispose pas de la clé et ne peut pas en lire le contenu.</li>
+</ul>
+<p>Apple et Google (connexion à votre compte)</p>
+<ul>
+<li>Rôle : connexion avec « Se connecter avec Apple » ou « Se connecter avec Google », si vous choisissez ce moyen.</li>
+<li>Localisation : États-Unis.</li>
+<li>Garanties : Wonjo reçoit uniquement votre nom, votre adresse e-mail et, le cas échéant, votre photo de profil ; l&#x27;utilisation de ces services relève aussi de leurs propres politiques de confidentialité.</li>
+</ul>
+<p>OpenFreeMap (affichage des cartes)</p>
+<ul>
+<li>Rôle : affichage des cartes dans l&#x27;application (lieux de rendez-vous).</li>
+<li>Garanties : reçoit l&#x27;adresse IP de votre téléphone au moment où une carte s&#x27;affiche, sans aucune donnée de votre compte.</li>
+</ul>
+<p>Opérateurs de mobile money et points relais</p>
+<ul>
+<li>Rôle : versement des sommes dues aux voyageurs par mobile money (par exemple Wave, Orange Money, MTN Mobile Money) et, lorsque ce service est proposé, dépôt et paiement des colis dans un point relais partenaire.</li>
+<li>Données concernées : le nom, le numéro de mobile money et le montant versé ; pour un point relais, le nom et le numéro de téléphone de l&#x27;expéditeur et du destinataire du colis déposé.</li>
+<li>Localisation : pays dans lesquels ces services sont fournis.</li>
+</ul>
 <p>Cloudflare (mesure d&#x27;audience du site wonjo.app)</p>
 <ul>
 <li>Rôle : mesure de fréquentation du site vitrine, sans cookie.</li>
@@ -276,7 +323,7 @@
 </ul>
 <p>Transferts hors Union Européenne</p>
 <ul>
-<li>Les prestataires Stripe, Resend et Cloudflare, ainsi que certains sous-traitants de Didit, peuvent traiter des données en dehors de l&#x27;Union Européenne, notamment aux États-Unis.</li>
+<li>Les prestataires Stripe, Resend, Twilio, Expo, GitHub, Apple, Google et Cloudflare, ainsi que certains sous-traitants de Didit, peuvent traiter des données en dehors de l&#x27;Union Européenne, notamment aux États-Unis. Les copies de sauvegarde stockées par GitHub sont chiffrées.</li>
 <li>Wonjo s&#x27;efforce de limiter les transferts de données hors de l&#x27;Union Européenne. Lorsque de tels transferts sont nécessaires, ils sont encadrés par des garanties appropriées conformément au RGPD, notamment les clauses contractuelles types approuvées par la Commission Européenne.</li>
 <li>La liste complète des sous-traitants et les garanties associées peuvent être communiquées sur demande adressée à dpo@wonjo.app.</li>
 </ul>
